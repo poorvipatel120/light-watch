@@ -1,0 +1,179 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Worker Login | Light Watch</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/portal-theme.css') }}">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body.portal-page {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .login-card {
+            width: 90%;
+            max-width: 430px;
+            padding: 38px;
+            border-radius: 18px;
+            background: rgba(7, 21, 46, 0.84);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            box-shadow: 0 15px 45px rgba(0, 0, 0, 0.35);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            color: white;
+        }
+
+        .logo {
+            text-align: center;
+            font-size: 30px;
+            font-weight: bold;
+            color: #ffd166;
+            margin-bottom: 10px;
+        }
+
+        h1 {
+            color: #ffffff;
+            text-align: center;
+            font-size: 25px;
+            margin: 0 0 10px;
+        }
+
+        .subtitle {
+            color: #d3dbea;
+            text-align: center;
+            margin-bottom: 28px;
+            font-size: 14px;
+        }
+
+        .form-label {
+            display: block;
+            color: #f5d98b;
+            font-size: 14px;
+            font-weight: bold;
+            margin: 15px 0 7px;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            border-radius: 8px;
+            font-size: 15px;
+            background: rgba(255, 255, 255, 0.96);
+            color: #17243b;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #ffd166;
+            box-shadow: 0 0 0 3px rgba(255, 209, 102, 0.2);
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 25px;
+            background: #ffd166;
+            color: #142541;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #ffbd45;
+            transform: translateY(-2px);
+        }
+
+        .error {
+            color: #ffdada;
+            background: rgba(198, 40, 40, 0.25);
+            border: 1px solid rgba(255, 120, 120, 0.5);
+            padding: 12px;
+            border-radius: 7px;
+            font-size: 14px;
+        }
+
+        .back {
+            display: block;
+            text-align: center;
+            margin-top: 24px;
+            color: #ffd166;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .back:hover {
+            color: white;
+        }
+
+        @media (max-width: 480px) {
+            .login-card {
+                padding: 28px 22px;
+            }
+        }
+    </style>
+</head>
+
+<body class="portal-page">
+
+<div class="login-card">
+
+    <div class="logo">💡 Light Watch</div>
+
+    <h1>Worker Portal</h1>
+
+    <p class="subtitle">Maintenance Worker Login</p>
+
+    {% if error %}
+        <p class="error">{{ error }}</p>
+    {% endif %}
+
+    <form method="POST">
+
+        <label class="form-label" for="username">Worker Username</label>
+        <input
+            type="text"
+            id="username"
+            name="username"
+            placeholder="Enter your username"
+            autocomplete="username"
+            required
+        >
+
+        <label class="form-label" for="password">Worker Password</label>
+        <input
+            type="password"
+            id="password"
+            name="password"
+            placeholder="Enter your password"
+            autocomplete="current-password"
+            required
+        >
+
+        <button type="submit">Login to Worker Portal →</button>
+
+    </form>
+
+    <a href="/" class="back">← Back to Home</a>
+
+</div>
+
+</body>
+</html>

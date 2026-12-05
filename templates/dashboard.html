@@ -1,0 +1,134 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Light Watch</title>
+
+    <!-- Streetlight animation stylesheet -->
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/streetlight.css') }}">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: transparent;
+            color: #17243b;
+            min-height: 100vh;
+        }
+
+        /* Keep the animated background behind dashboard content */
+        .streetlight-scene {
+            z-index: 0;
+        }
+
+        header {
+            position: relative;
+            z-index: 1;
+            background: rgba(16, 29, 53, 0.96);
+            color: white;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header a {
+            color: #ffc94a;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        main {
+            position: relative;
+            z-index: 1;
+            padding: 50px 8%;
+            min-height: 80vh;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.94);
+            padding: 30px;
+            border-radius: 14px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.18);
+            max-width: 650px;
+            backdrop-filter: blur(8px);
+        }
+
+        .card h1 {
+            color: #101d35;
+        }
+
+        .button {
+            display: inline-block;
+            background: #ffc94a;
+            color: #101d35;
+            padding: 13px 20px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+            margin: 10px 10px 0 0;
+            transition: 0.3s;
+        }
+
+        .button:hover {
+            background: #f3b927;
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 600px) {
+            header {
+                padding: 18px 5%;
+            }
+
+            main {
+                padding: 35px 5%;
+            }
+
+            .card {
+                padding: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- Animated streetlight background -->
+{% include 'streetlight.html' %}
+
+<header>
+    <h2>💡 Light Watch</h2>
+    <a href="{{ url_for('logout') }}">Logout</a>
+</header>
+
+<main>
+    <div class="card">
+
+        <h1>Welcome, {{ current_user.name }}!</h1>
+
+        <p>Your account role: {{ current_user.role }}</p>
+
+        <h3>Resident Dashboard</h3>
+
+        <p>Welcome to your Light Watch account.</p>
+
+        <a href="{{ url_for('report_fault') }}" class="button">
+            Report a Fault
+        </a>
+
+        <a href="{{ url_for('track_complaint') }}" class="button">
+            Track Complaints
+        </a>
+
+    </div>
+</main>
+
+</body>
+</html>

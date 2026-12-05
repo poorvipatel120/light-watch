@@ -1,0 +1,470 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Report a Fault | Light Watch</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/portal-theme.css') }}">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        .portal-nav {
+            min-height: 78px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: #f2f5fa;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            transition: 0.25s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #ffc94a;
+        }
+
+        .page-container {
+            min-height: calc(100vh - 78px);
+            padding: 45px 18px 60px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        .form-card {
+            width: 100%;
+            max-width: 760px;
+            padding: 35px 40px;
+            background: rgba(7, 22, 49, 0.84);
+            border: 1px solid rgba(255,255,255,0.32);
+            border-radius: 18px;
+            box-shadow: 0 18px 55px rgba(0,0,0,0.4);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+        }
+
+        .form-heading {
+            text-align: center;
+            padding-bottom: 22px;
+            margin-bottom: 24px;
+            border-bottom: 1px solid rgba(255,201,74,0.55);
+        }
+
+        .heading-icon {
+            font-size: 38px;
+            margin-bottom: 10px;
+        }
+
+        h1 {
+            color: white;
+            font-size: 35px;
+            margin-bottom: 10px;
+        }
+
+        h1 span {
+            color: #ffc94a;
+        }
+
+        .subtitle {
+            color: #dce5f2;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0 22px;
+        }
+
+        .form-group {
+            margin-bottom: 19px;
+        }
+
+        .full-width {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 9px;
+            color: #f7f9fc;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        label span {
+            color: #ffc94a;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 13px 14px;
+            border: 1px solid rgba(220,230,245,0.4);
+            border-radius: 8px;
+            background: rgba(255,255,255,0.10);
+            color: white;
+            font-size: 14px;
+            outline: none;
+            transition: 0.25s;
+        }
+
+        input::placeholder,
+        textarea::placeholder {
+            color: #c3cede;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: #ffc94a;
+            box-shadow: 0 0 0 3px rgba(255,201,74,0.13);
+        }
+
+        select option {
+            background: #102344;
+            color: white;
+        }
+
+        textarea {
+            min-height: 110px;
+            resize: vertical;
+        }
+
+        input[type="file"] {
+            padding: 10px;
+        }
+
+        input[type="file"]::file-selector-button {
+            padding: 9px 13px;
+            margin-right: 10px;
+            border: none;
+            border-radius: 6px;
+            background: #ffc94a;
+            color: #101d35;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .location-button {
+            width: 100%;
+            margin-top: 10px;
+            padding: 12px;
+            background: rgba(255,201,74,0.12);
+            border: 1px solid rgba(255,201,74,0.7);
+            border-radius: 8px;
+            color: #ffe49a;
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.25s;
+        }
+
+        .location-button:hover {
+            background: #ffc94a;
+            color: #101d35;
+        }
+
+        .location-status {
+            margin-top: 10px;
+            color: #d5e0ef;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        .note {
+            margin-top: 9px;
+            color: #c5d1e1;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        .submit-button {
+            width: 100%;
+            margin-top: 12px;
+            padding: 16px;
+            border: none;
+            border-radius: 9px;
+            background: linear-gradient(110deg, #ffcf53, #ffc02e);
+            color: #101d35;
+            font-size: 16px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: 0.25s;
+        }
+
+        .submit-button:hover {
+            background: #ffdc7b;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 22px rgba(255,201,74,0.25);
+        }
+
+        .bottom-message {
+            margin-top: 20px;
+            text-align: center;
+            color: #c5d1e1;
+            font-size: 12px;
+        }
+
+        .bottom-message span {
+            color: #ffc94a;
+        }
+
+        @media (max-width: 650px) {
+            .portal-nav {
+                justify-content: center;
+            }
+
+            .nav-links {
+                justify-content: center;
+                gap: 14px;
+            }
+
+            .nav-links a {
+                font-size: 12px;
+            }
+
+            .page-container {
+                padding: 25px 13px 40px;
+            }
+
+            .form-card {
+                padding: 25px 19px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .full-width {
+                grid-column: auto;
+            }
+
+            h1 {
+                font-size: 27px;
+            }
+        }
+    </style>
+</head>
+
+<body class="portal-page">
+
+    <!-- NAVIGATION -->
+    <nav class="portal-nav">
+
+        <a href="/" class="portal-logo">
+            💡 Light <span>Watch</span>
+        </a>
+
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/report" class="active">Report Fault</a>
+            <a href="/track">Track Complaint</a>
+            <a href="/officer/login">Officer Portal</a>
+            <a href="/worker/login">Worker Portal</a>
+        </div>
+
+    </nav>
+
+    <!-- REPORT FORM -->
+    <main class="page-container">
+
+        <section class="form-card">
+
+            <div class="form-heading">
+                <div class="heading-icon">💡</div>
+
+                <h1>Report a <span>Fault</span></h1>
+
+                <p class="subtitle">
+                    Help us keep our streets safe and well-lit.
+                </p>
+            </div>
+
+            <form action="/report"
+                  method="POST"
+                  enctype="multipart/form-data">
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="name">Your Name <span>*</span></label>
+
+                        <input type="text"
+                               id="name"
+                               name="name"
+                               placeholder="Enter your full name"
+                               required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Mobile Number <span>*</span></label>
+
+                        <input type="tel"
+                               id="phone"
+                               name="phone"
+                               placeholder="10-digit mobile number"
+                               pattern="[0-9]{10}"
+                               maxlength="10"
+                               required>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="location">
+                            Streetlight Location / Landmark <span>*</span>
+                        </label>
+
+                        <input type="text"
+                               id="location"
+                               name="location"
+                               placeholder="Enter street, area or landmark"
+                               required>
+
+                        <button type="button"
+                                class="location-button"
+                                onclick="getLocation()">
+                            📍 Use My Current GPS Location
+                        </button>
+
+                        <p id="locationStatus" class="location-status">
+                            GPS location has not been captured yet.
+                        </p>
+
+                        <input type="hidden"
+                               id="latitude"
+                               name="latitude">
+
+                        <input type="hidden"
+                               id="longitude"
+                               name="longitude">
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="fault_type">Type of Fault <span>*</span></label>
+
+                        <select id="fault_type"
+                                name="fault_type"
+                                required>
+                            <option value="">Select fault type</option>
+                            <option value="Not Working">Streetlight Not Working</option>
+                            <option value="Flickering">Flickering Light</option>
+                            <option value="Damaged Pole">Damaged Pole</option>
+                            <option value="Exposed Wiring">Exposed Electrical Wiring</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="description">
+                            Fault Description <span>*</span>
+                        </label>
+
+                        <textarea id="description"
+                                  name="description"
+                                  placeholder="Describe the streetlight problem..."
+                                  required></textarea>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="photo">
+                            Upload Streetlight Photograph
+                        </label>
+
+                        <input type="file"
+                               id="photo"
+                               name="photo"
+                               accept="image/jpeg,image/png,image/webp">
+
+                        <p class="note">
+                            You can optionally upload a photograph of the faulty streetlight.
+                        </p>
+                    </div>
+
+                </div>
+
+                <button type="submit" class="submit-button">
+                    ➤ &nbsp; Submit Complaint
+                </button>
+
+            </form>
+
+            <p class="bottom-message">
+                Together for <span>Brighter Streets</span> and Safer Communities.
+            </p>
+
+        </section>
+
+    </main>
+
+    <!-- GPS FUNCTIONALITY -->
+    <script>
+        function getLocation() {
+
+            const status =
+                document.getElementById("locationStatus");
+
+            if (!navigator.geolocation) {
+                status.textContent =
+                    "GPS is not supported by this browser.";
+                return;
+            }
+
+            status.textContent =
+                "Getting your location... Please wait.";
+
+            navigator.geolocation.getCurrentPosition(
+
+                function(position) {
+
+                    const latitude = position.coords.latitude;
+                    const longitude = position.coords.longitude;
+
+                    document.getElementById("latitude").value =
+                        latitude;
+
+                    document.getElementById("longitude").value =
+                        longitude;
+
+                    status.textContent =
+                        "✓ Location captured successfully! Latitude: " +
+                        latitude.toFixed(6) +
+                        ", Longitude: " +
+                        longitude.toFixed(6);
+                },
+
+                function(error) {
+                    status.textContent =
+                        "Unable to get location. Please allow location permission or enter your location manually.";
+                },
+
+                {
+                    enableHighAccuracy: true,
+                    timeout: 15000
+                }
+            );
+        }
+    </script>
+
+</body>
+</html>

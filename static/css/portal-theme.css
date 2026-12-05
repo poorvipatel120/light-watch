@@ -1,0 +1,144 @@
+
+/* ==========================================
+   LIGHT WATCH - INNER PORTAL DESIGN
+   Shared static streetlight photo background
+========================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    min-height: 100%;
+}
+
+body.portal-page {
+    min-height: 100vh;
+    margin: 0;
+    color: #ffffff;
+
+    background-color: #07152e;
+
+    background-image:
+        linear-gradient(
+            rgba(4, 14, 34, 0.48),
+            rgba(4, 14, 34, 0.65)
+        ),
+        url("../images/streetlight-background.jpg");
+
+    background-position: center center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+/* Navigation */
+
+.portal-nav {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    padding: 18px 5%;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+
+    background: rgba(5, 15, 35, 0.86);
+    border-bottom: 1px solid rgba(255,255,255,0.15);
+
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+.portal-logo {
+    color: white;
+    text-decoration: none;
+    font-size: 25px;
+    font-weight: 800;
+}
+
+.portal-logo span {
+    color: #ffc94a;
+}
+
+/* Glass panels */
+
+.glass-card {
+    background: rgba(8, 24, 51, 0.78);
+    border: 1px solid rgba(255,255,255,0.28);
+    border-radius: 16px;
+
+    box-shadow: 0 15px 45px rgba(0,0,0,0.30);
+
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+}
+
+/* Headings */
+
+.portal-page h1,
+.portal-page h2,
+.portal-page h3 {
+    color: #ffffff;
+}
+
+.portal-page .highlight {
+    color: #ffc94a;
+}
+
+/* Form fields */
+
+.portal-page input,
+.portal-page select,
+.portal-page textarea {
+    max-width: 100%;
+}
+
+.portal-page input:focus,
+.portal-page select:focus,
+.portal-page textarea:focus {
+    outline: none;
+    border-color: #ffc94a;
+    box-shadow: 0 0 0 3px rgba(255,201,74,0.15);
+}
+
+/* Golden buttons */
+
+.portal-button {
+    display: inline-block;
+    padding: 12px 22px;
+
+    background: #ffc94a;
+    color: #101d35;
+
+    border: none;
+    border-radius: 8px;
+
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+
+    transition: 0.25s ease;
+}
+
+.portal-button:hover {
+    background: #ffdc7b;
+    transform: translateY(-2px);
+}
+
+/* Responsive background */
+
+@media (max-width: 700px) {
+    body.portal-page {
+        background-attachment: scroll;
+        background-position: center;
+    }
+
+    .portal-nav {
+        justify-content: center;
+        text-align: center;
+    }
+}

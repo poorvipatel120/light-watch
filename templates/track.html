@@ -1,0 +1,236 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Track Complaint | Light Watch</title>
+
+    <!-- Shared streetlight background -->
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/portal-theme.css') }}">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            color: #ffffff;
+        }
+
+        nav {
+            background: rgba(7, 21, 46, 0.88);
+            padding: 20px 8%;
+            border-bottom: 1px solid rgba(255, 201, 74, 0.3);
+        }
+
+        nav a {
+            color: #ffc94a;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 20px;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: 55px auto;
+            padding: 35px;
+            background: rgba(7, 21, 46, 0.84);
+            border: 1px solid rgba(255, 201, 74, 0.35);
+            border-radius: 16px;
+            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.35);
+            backdrop-filter: blur(10px);
+        }
+
+        h1 {
+            color: #ffc94a;
+            margin-top: 0;
+        }
+
+        h2 {
+            color: #ffc94a;
+        }
+
+        .subtitle {
+            color: #e0e7f2;
+            line-height: 1.7;
+        }
+
+        label {
+            display: block;
+            margin: 22px 0 9px;
+            font-weight: bold;
+            color: #ffffff;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid rgba(255, 201, 74, 0.45);
+            border-radius: 8px;
+            font-size: 15px;
+            background: rgba(255, 255, 255, 0.95);
+            color: #17243b;
+        }
+
+        input:focus {
+            outline: 2px solid #ffc94a;
+            border-color: #ffc94a;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            margin-top: 25px;
+            background: #ffc94a;
+            border: none;
+            border-radius: 8px;
+            color: #101d35;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            background: #ffda78;
+            transform: translateY(-2px);
+        }
+
+        .error {
+            background: rgba(255, 70, 70, 0.15);
+            color: #ffb3b3;
+            border: 1px solid rgba(255, 100, 100, 0.5);
+            padding: 13px;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+
+        .result {
+            margin-top: 30px;
+            padding: 23px;
+            background: rgba(255, 255, 255, 0.09);
+            border: 1px solid rgba(255, 201, 74, 0.25);
+            border-radius: 12px;
+            overflow-wrap: anywhere;
+        }
+
+        .ticket {
+            font-size: 21px;
+            font-weight: bold;
+            color: #ffc94a;
+        }
+
+        .status {
+            display: inline-block;
+            background: #fff0c5;
+            color: #765000;
+            padding: 9px 16px;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 25px;
+            color: #ffc94a;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .back:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 700px) {
+            .container {
+                margin: 25px 16px;
+                padding: 23px;
+            }
+        }
+    </style>
+</head>
+
+<body class="portal-page">
+
+<nav>
+    <a href="/">💡 Light Watch</a>
+</nav>
+
+<div class="container">
+
+    <h1>Track Your Complaint</h1>
+
+    <p class="subtitle">
+        Enter your complaint ticket ID and registered mobile number
+        to check the latest status.
+    </p>
+
+    <form method="POST" action="/track">
+
+        <label for="ticket_id">Complaint Ticket ID</label>
+        <input
+            type="text"
+            id="ticket_id"
+            name="ticket_id"
+            placeholder="Example: LW-A1B2C3D4"
+            required
+        >
+
+        <label for="phone">Registered Mobile Number</label>
+        <input
+            type="tel"
+            id="phone"
+            name="phone"
+            pattern="[0-9]{10}"
+            maxlength="10"
+            required
+        >
+
+        <button type="submit">Track Complaint</button>
+
+    </form>
+
+    {% if error %}
+        <div class="error">{{ error }}</div>
+    {% endif %}
+
+    {% if complaint %}
+
+        <div class="result">
+
+            <h2>Complaint Details</h2>
+
+            <p>Ticket ID:</p>
+            <p class="ticket">{{ complaint["ticket_id"] }}</p>
+
+            <p><strong>Name:</strong> {{ complaint["name"] }}</p>
+
+            <p><strong>Location:</strong>
+                {{ complaint["location"] }}</p>
+
+            <p><strong>Fault:</strong>
+                {{ complaint["fault_type"] }}</p>
+
+            <p><strong>Submitted:</strong>
+                {{ complaint["created_at"] }}</p>
+
+            <p><strong>Current Status:</strong></p>
+
+            <span class="status">
+                {{ complaint["status"] }}
+            </span>
+
+        </div>
+
+    {% endif %}
+
+    <a href="/" class="back">← Back to Home</a>
+
+</div>
+
+</body>
+</html>

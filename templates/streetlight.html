@@ -1,0 +1,48 @@
+
+<div class="streetlight-scene" id="streetlightScene">
+
+    <!-- Full-screen background video -->
+    <video
+        class="streetlight-video"
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="auto"
+    >
+        <source
+            src="{{ url_for('static', filename='videos/lightwatch-background.mp4') }}"
+            type="video/mp4"
+        >
+        Your browser does not support background video.
+    </video>
+
+    <!-- Subtle overlay -->
+    <div class="streetlight-video-overlay"></div>
+
+</div>
+
+<script>
+    window.addEventListener("load", function () {
+        const scene = document.getElementById("streetlightScene");
+        const video = scene ? scene.querySelector("video") : null;
+
+        if (scene) {
+            setTimeout(function () {
+                scene.classList.add("light-on");
+            }, 700);
+        }
+
+        if (video) {
+            video.muted = true;
+
+            const playPromise = video.play();
+
+            if (playPromise !== undefined) {
+                playPromise.catch(function (error) {
+                    console.log("Background video autoplay was prevented:", error);
+                });
+            }
+        }
+    });
+</script>

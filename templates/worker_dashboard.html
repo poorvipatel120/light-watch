@@ -1,0 +1,428 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Worker Dashboard | Light Watch</title>
+
+    <!-- Shared Background Photograph -->
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/portal-theme.css') }}">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            background-color: transparent;
+            color: #17243b;
+        }
+
+        header {
+            background: rgba(7, 21, 46, 0.94);
+            color: white;
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255, 201, 74, 0.35);
+        }
+
+        header h2 {
+            margin: 0;
+        }
+
+        header a {
+            color: #ffc94a;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        main {
+            max-width: 1150px;
+            margin: 35px auto;
+            padding: 0 20px;
+        }
+
+        .welcome {
+            margin-bottom: 25px;
+            color: white;
+        }
+
+        .welcome p {
+            color: #e0e7f2;
+        }
+
+        .table-container {
+            background: rgba(255, 255, 255, 0.95);
+            color: #17243b;
+            padding: 22px;
+            border-radius: 12px;
+            overflow-x: auto;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        }
+
+        .complaint-card {
+            background: #ffffff;
+            border: 1px solid #e5eaf1;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.04);
+        }
+
+        .complaint-card h3 {
+            color: #101d35;
+        }
+
+        .details {
+            color: #52627a;
+            line-height: 1.8;
+        }
+
+        .status {
+            display: inline-block;
+            background: #fff0c5;
+            color: #765000;
+            padding: 6px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .rejection-box {
+            background: #fff0ef;
+            border: 1px solid #f2b8b5;
+            border-left: 5px solid #c0392b;
+            border-radius: 8px;
+            padding: 17px;
+            margin: 18px 0;
+        }
+
+        .rejection-box h3 {
+            color: #c0392b;
+            margin-top: 0;
+        }
+
+        .rejection-box p {
+            color: #702d2a;
+            line-height: 1.6;
+            overflow-wrap: anywhere;
+        }
+
+        .repair-instruction {
+            background: #fff8e6;
+            border: 1px solid #f4d98b;
+            padding: 12px;
+            border-radius: 7px;
+            color: #765000;
+            margin-top: 12px;
+            line-height: 1.6;
+        }
+
+        .repair-form {
+            background: #f0f3f8;
+            padding: 18px;
+            border-radius: 8px;
+            margin-top: 18px;
+        }
+
+        .repair-form label {
+            display: block;
+            margin: 14px 0 7px;
+            font-weight: bold;
+            color: #17243b;
+        }
+
+        .repair-form select,
+        .repair-form textarea,
+        .repair-form input {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #d8dfeb;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        .repair-form textarea {
+            min-height: 90px;
+            resize: vertical;
+        }
+
+        .repair-form button {
+            margin-top: 18px;
+            background: #ffc94a;
+            color: #101d35;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .repair-form button:hover {
+            background: #f0b82e;
+            transform: translateY(-1px);
+        }
+
+        .photo {
+            max-width: 250px;
+            width: 100%;
+            border-radius: 8px;
+            border: 1px solid #d8dfeb;
+            margin: 8px 0 15px;
+            display: block;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 35px;
+            color: #697589;
+        }
+
+        .success-message {
+            color: #16834a;
+            font-weight: bold;
+            margin-top: 15px;
+        }
+
+        @media (max-width: 600px) {
+            header h2 {
+                font-size: 17px;
+            }
+
+            .complaint-card {
+                padding: 14px;
+            }
+
+            main {
+                padding: 0 12px;
+            }
+        }
+    </style>
+</head>
+
+<body class="portal-page">
+
+<header>
+    <h2>💡 Light Watch | Worker Portal</h2>
+    <a href="{{ url_for('worker_logout') }}">Logout ↗</a>
+</header>
+
+<main>
+
+    <div class="welcome">
+        <h1>Welcome, {{ worker_name }}!</h1>
+        <p>View and manage your assigned streetlight repair complaints.</p>
+    </div>
+
+    <div class="table-container">
+
+        <h2>My Assigned Complaints</h2>
+
+        {% if complaints %}
+
+            {% for item in complaints %}
+
+                <div class="complaint-card">
+
+                    <h3>Ticket: {{ item["ticket_id"] }}</h3>
+
+                    <p class="details">
+                        <strong>Location:</strong> {{ item["location"] }}<br>
+                        <strong>Fault Type:</strong> {{ item["fault_type"] }}<br>
+                        <strong>Description:</strong> {{ item["description"] }}<br>
+                        <strong>Reported Date:</strong> {{ item["created_at"] }}<br>
+                        <strong>Current Status:</strong>
+                        <span class="status">{{ item["status"] }}</span>
+                    </p>
+
+                    <!-- Officer Rejection Reason -->
+
+                    {% if item["status"] == "Reopened" and item["rejection_reason"] %}
+
+                        <div class="rejection-box">
+
+                            <h3>✕ Repair Rejected — Rework Required</h3>
+
+                            <strong>Officer's Rejection Reason:</strong>
+
+                            <p>{{ item["rejection_reason"] }}</p>
+
+                            <div class="repair-instruction">
+                                <strong>Action Required:</strong>
+                                Please correct the issue mentioned above,
+                                perform the repair again, and upload a new
+                                after-repair photograph for officer verification.
+                            </div>
+
+                        </div>
+
+                    {% elif item["status"] == "Reopened" %}
+
+                        <div class="rejection-box">
+                            <h3>✕ Repair Reopened</h3>
+                            <p>
+                                The officer has requested additional repair work.
+                                Please contact the officer for clarification
+                                before resubmitting.
+                            </p>
+                        </div>
+
+                    {% endif %}
+
+                    <!-- Previous Repair Remarks -->
+
+                    {% if item["repair_notes"] %}
+
+                        <p>
+                            <strong>Repair Remarks:</strong>
+                            {{ item["repair_notes"] }}
+                        </p>
+
+                    {% endif %}
+
+                    <!-- After-Repair Photograph -->
+
+                    {% if item["repair_photo_filename"] %}
+
+                        <p><strong>After-Repair Photograph:</strong></p>
+
+                        <img
+                            src="{{ url_for('uploaded_file', filename=item['repair_photo_filename']) }}"
+                            alt="After repair"
+                            class="photo"
+                        >
+
+                    {% endif %}
+
+                    <!-- Worker Repair Form -->
+
+                    {% if item["status"] not in ["Resolved", "Pending Verification"] %}
+
+                        <form
+                            class="repair-form"
+                            method="POST"
+                            action="{{ url_for('update_repair', complaint_id=item['id']) }}"
+                            enctype="multipart/form-data"
+                        >
+
+                            <h3>
+                                {% if item["status"] == "Reopened" %}
+                                    Submit Corrected Repair
+                                {% else %}
+                                    Update Repair Progress
+                                {% endif %}
+                            </h3>
+
+                            <label>Repair Status</label>
+
+                            <select
+                                name="status"
+                                class="repair-status"
+                                required
+                            >
+
+                                <option value="In Progress"
+                                    {% if item["status"] == "In Progress" %}selected{% endif %}>
+                                    In Progress
+                                </option>
+
+                                <option value="Pending Verification">
+                                    Submit for Officer Verification
+                                </option>
+
+                            </select>
+
+                            <label>Repair Remarks</label>
+
+                            <textarea
+                                name="repair_notes"
+                                placeholder="Describe the repair work performed..."
+                                required
+                            ></textarea>
+
+                            <label>After-Repair Photograph</label>
+
+                            <input
+                                type="file"
+                                name="repair_photo"
+                                class="repair-photo"
+                                accept=".jpg,.jpeg,.png,.webp"
+                            >
+
+                            <small style="color: #697589;">
+                                A new photograph is mandatory when submitting
+                                the repair for officer verification.
+                            </small>
+
+                            <button type="submit">
+                                Submit Repair Update
+                            </button>
+
+                        </form>
+
+                    {% elif item["status"] == "Pending Verification" %}
+
+                        <p style="color: #b7791f; font-weight: bold;">
+                            ⏳ Repair submitted successfully.
+                            Awaiting officer verification.
+                        </p>
+
+                    {% else %}
+
+                        <p class="success-message">
+                            ✓ Repair verified and resolved.
+                        </p>
+
+                    {% endif %}
+
+                </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <div class="empty">
+                <h3>No complaints assigned yet</h3>
+                <p>Your assigned repair tasks will appear here.</p>
+            </div>
+
+        {% endif %}
+
+    </div>
+
+</main>
+
+<!-- Require a new photo only for verification submissions -->
+
+<script>
+document.querySelectorAll(".repair-form").forEach(function(form) {
+
+    const statusSelect = form.querySelector(".repair-status");
+    const photoInput = form.querySelector(".repair-photo");
+
+    function updatePhotoRequirement() {
+
+        if (statusSelect.value === "Pending Verification") {
+            photoInput.required = true;
+        } else {
+            photoInput.required = false;
+        }
+
+    }
+
+    statusSelect.addEventListener("change", updatePhotoRequirement);
+
+    updatePhotoRequirement();
+
+});
+</script>
+
+</body>
+</html>
