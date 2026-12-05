@@ -1,0 +1,65 @@
+
+<style>
+    .lw-switcher {
+        position: fixed;
+        top: 18px;
+        right: 20px;
+        z-index: 99999;
+        font-family: Arial, sans-serif;
+    }
+
+    .lw-switcher summary {
+        list-style: none;
+        cursor: pointer;
+        background: #0b1b38;
+        color: #f4c542;
+        border: 1px solid #d9a928;
+        border-radius: 9px;
+        padding: 11px 17px;
+        font-size: 14px;
+        font-weight: bold;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.25);
+    }
+
+    .lw-switcher summary::-webkit-details-marker {
+        display: none;
+    }
+
+    .lw-switcher summary:hover {
+        background: #172c50;
+    }
+
+    .lw-switcher-menu {
+        margin-top: 8px;
+        min-width: 190px;
+        padding: 8px;
+        background: #0b1b38;
+        border: 1px solid #d9a928;
+        border-radius: 10px;
+        box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+    }
+
+    .lw-switcher-menu a {
+        display: block;
+        padding: 11px 12px;
+        color: white;
+        text-decoration: none;
+        border-radius: 6px;
+        font-size: 14px;
+    }
+
+    .lw-switcher-menu a:hover {
+        background: #263e62;
+        color: #f4c542;
+    }
+</style>
+
+<details class="lw-switcher">
+    <summary>☰ Switch Portal</summary>
+
+    <div class="lw-switcher-menu">
+        <a href="/">🏠 Resident Portal</a>
+        <a href="/officer/login">🛡️ Officer Portal</a>
+        <a href="/worker/login">🔧 Worker Portal</a>
+    </div>
+</details>
